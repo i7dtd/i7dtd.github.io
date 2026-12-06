@@ -29,6 +29,12 @@ Develop in the private working copy. Its release helper prepares a fresh clone o
 
 GitHub Pages uses the GitHub Actions source. The workflow installs locked dependencies, audits, lints and builds. Deployment runs on main when the PAGES_ENABLED repository variable is true. Pull requests only build. The deployment job has pages:write and id-token:write. After deployment, check the homepage, /ru/, /music/, /robots.txt and /sitemap.xml directly.
 
+## Footer visit counter
+
+The optional counter uses the public visitor count from a dedicated GoatCounter site. Enable **Allow adding visitor counts on your website** in its site settings, keep session counting on and set the public GitHub Actions variable `GOATCOUNTER_SITE` to the account name (the part before `.goatcounter.com`). Redeploy to apply the variable.
+
+The production hostname records all language versions and sections as one path, `/`, so the footer shows visits to this site without exposing a page-by-page breakdown. The counter starts when enabled and may lag behind the latest visit. An unset, blocked or unavailable counter is hidden. No API key is needed. A local build with `NEXT_PUBLIC_VISIT_COUNTER_DEMO=1 npm run build` shows a labelled example without contacting GoatCounter.
+
 ## Artwork
 
 The i7 logo and the author-selected portrait are supplied by i7dtd for this site. The preview and still logo are derived from the i7 logo. The black and red background tile, yellow folder icons and footer badges were drawn for this site. IBM Plex Mono is distributed under the [SIL Open Font License](public/static/fonts/OFL.txt) with its copyright notice. The font binaries come from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ibmplexmono). Tracks play through SoundCloud's official widget. No audio or cover artwork is redistributed here.

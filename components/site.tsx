@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { experiments, externalLinks, profiles, projects, recentUpdates, releases, type Language } from "@/lib/content";
-import { copy, labels, languages, pathFor, profileSchema, publishedSections, type Page, type Section } from "@/lib/site";
+import { copy, labels, languages, origin, pathFor, profileSchema, publishedSections, type Page, type Section } from "@/lib/site";
+import { LocalClock } from "./local-clock";
 import { TrackList } from "./soundcloud";
+import { VisitCounter } from "./visit-counter";
 
 type Project = (typeof projects)[number];
 
@@ -95,6 +97,7 @@ function Shell({ language, page, intro, children }: {
           <AnimatedImage file="loading" width={66} height={26} />
           <Image src="/static/silly-red.png" alt="" width={55} height={26} />
         </div>
+        <VisitCounter label={copy[language].visits} demoLabel={copy[language].visitsDemo} language={language} siteOrigin={origin} />
         <span className="footer-name">i7dtd</span>
         <div className="footer-links">
           {externalLinks.map(({ title, url }) => <a key={url} href={url}>{title}</a>)}
@@ -139,7 +142,10 @@ export function Homepage({ language }: { language: Language }) {
   return (
     <Shell language={language} page="home" intro={
       <section className="intro bevel" aria-labelledby="welcome">
-        <h1 id="welcome">{words.heading}</h1>
+        <div className="intro-heading">
+          <h1 id="welcome">{words.heading}</h1>
+          <LocalClock label={words.localTime} />
+        </div>
         <p>{words.intro}</p>
       </section>
     }>
