@@ -62,12 +62,12 @@ button, input, a { touch-action: manipulation; }
 
 .site {
   display: grid;
-  grid-template-columns: minmax(9.25rem, 10.5rem) minmax(0, 1fr) minmax(15rem, 19rem);
+  grid-template-columns: minmax(9.25rem, 10.5rem) minmax(0, 1fr);
   grid-template-areas:
-    "head head head"
-    "directory intro intro"
-    "directory main main"
-    "foot foot foot";
+    "head head"
+    "directory intro"
+    "directory main"
+    "foot foot";
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   min-height: 100vh;
   min-height: 100svh;
@@ -202,7 +202,7 @@ button, input, a { touch-action: manipulation; }
   grid-area: main;
   display: grid;
   gap: inherit;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 38%, 19rem);
   grid-template-areas: "project music" "lab lab" "updates updates";
   align-items: start;
 }
@@ -310,7 +310,7 @@ button, input, a { touch-action: manipulation; }
 .badges img { max-width: 4.2rem; height: 1.45rem; object-fit: contain; image-rendering: pixelated; }
 
 .site:has(.inner-page) {
-  grid-template-areas: "head head head" "directory inner inner" "foot foot foot";
+  grid-template-areas: "head head" "directory inner" "foot foot";
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .inner-page { grid-area: inner; }
@@ -325,12 +325,19 @@ button, input, a { touch-action: manipulation; }
 .lab-entry h2 { font: 600 1.35rem var(--mono); margin-bottom: .6rem; }
 .external-links { list-style: square; padding-left: 1.3rem; }
 
-@media (max-width: 850px) and (min-width: 651px) {
+@media (width <= 850px) {
   .site {
-    grid-template-columns: 8.6rem minmax(0, 1fr) minmax(11rem, .7fr);
+    grid-template-columns: 8.6rem minmax(0, 1fr);
     gap: .55rem;
   }
-  .home-content { grid-template-columns: minmax(0, 1fr) minmax(11rem, .7fr); }
+}
+
+@media (width <= 48rem) {
+  .home-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "project" "music" "lab" "updates";
+  }
+  .home-content:not(:has(.lab)) { grid-template-areas: "project" "music" "updates"; }
 }
 
 @media (max-width: 650px) {
@@ -341,11 +348,6 @@ button, input, a { touch-action: manipulation; }
     gap: .58rem;
   }
   .site:has(.inner-page) { grid-template-areas: "head" "directory" "inner" "foot"; grid-template-rows: auto auto minmax(0, 1fr) auto; }
-  .home-content {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "project" "music" "lab" "updates";
-  }
-  .home-content:not(:has(.lab)) { grid-template-areas: "project" "music" "updates"; }
   .masthead { min-height: 2.9rem; }
   .location-count { display: none; }
   .identity .animated-image { width: 2.25rem; }

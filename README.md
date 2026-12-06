@@ -33,7 +33,7 @@ GitHub Pages uses the GitHub Actions source. The workflow installs locked depend
 
 The optional counter uses the public visitor count from a dedicated GoatCounter site. Enable **Allow adding visitor counts on your website** in its site settings, keep session counting on and set the public GitHub Actions variable `GOATCOUNTER_SITE` to the account name (the part before `.goatcounter.com`). Redeploy to apply the variable.
 
-The production hostname records all language versions and sections as one path, `/`, so the footer shows visits to this site without exposing a page-by-page breakdown. The counter starts when enabled and may lag behind the latest visit. An unset, blocked or unavailable counter is hidden. No API key is needed. A local build with `NEXT_PUBLIC_VISIT_COUNTER_DEMO=1 npm run build` shows a labelled example without contacting GoatCounter.
+The production hostname records all language versions and sections as one path, `/`, so the footer shows visits to this site without exposing a page-by-page breakdown. The counter starts when enabled and may lag behind the latest visit. Each Pages deploy takes a read-only snapshot of the public total, with an automatic daily refresh. Browsers can display that snapshot even if they block requests to GoatCounter. A blocked tracking request is left blocked. Without a snapshot or a live total the enabled counter displays a dash. No API key is needed. A local build with `NEXT_PUBLIC_VISIT_COUNTER_DEMO=1 npm run build` shows a labelled example without contacting GoatCounter.
 
 ## Artwork
 

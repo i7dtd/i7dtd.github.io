@@ -7,17 +7,19 @@ let visitRecorded = false;
 
 function CounterReadout({ label, count, language }: {
   label: string;
-  count: string;
+  count: string | null;
   language: Language;
 }) {
-  const spokenCount = new Intl.NumberFormat(language).format(BigInt(count));
+  const spokenCount = count === null
+    ? (language === "ru" ? "нет данных" : "unavailable")
+    : new Intl.NumberFormat(language).format(BigInt(count));
 
   return (
     <span className="visit-counter">
       <span>{label}</span>
       <span className="sr-only">{spokenCount}</span>
       <span className="visit-digits" aria-hidden="true">
-        {Array.from(count.padStart(6, "0"), (digit, index) => (
+        {Array.from(count?.padStart(6, "0") ?? "—", (digit, index) => (
           <span className="visit-digit" key={index}>{digit}</span>
         ))}
       </span>
@@ -31,7 +33,8 @@ function GoatCounter({ endpoint, label, language, siteOrigin }: {
   language: Language;
   siteOrigin: string;
 }) {
-  const [count, setCount] = useState<string | null>(null);
+  const snapshot = process.env.NEXT_PUBLIC_VISIT_COUNT_SNAPSHOT;
+  const [count, setCount] = useState<string | null>(snapshot && /^\d+$/.test(snapshot) ? snapshot : null);
 
   useEffect(() => {
     if (window.location.origin !== siteOrigin) return;
@@ -69,7 +72,7 @@ function GoatCounter({ endpoint, label, language, siteOrigin }: {
     return () => request.abort();
   }, [endpoint, siteOrigin]);
 
-  return count === null ? null : <CounterReadout label={label} count={count} language={language} />;
+  return <CounterReadout label={label} count={count} language={language} />;
 }
 
 export function VisitCounter({ label, demoLabel, language, siteOrigin }: {
