@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { experiments, profiles, projects, recentUpdates, releases, type Language } from "@/lib/content";
+import { experiments, externalLinks, profiles, projects, recentUpdates, releases, type Language } from "@/lib/content";
 import { copy, labels, languages, pathFor, profileSchema, publishedSections, type Page, type Section } from "@/lib/site";
 import { TrackList } from "./soundcloud";
 
@@ -38,12 +38,21 @@ function Portrait({ language }: { language: Language }) {
   );
 }
 
+const sectionCounts: Partial<Record<Page, number>> = {
+  projects: projects.length,
+  music: releases.length,
+  lab: experiments.length,
+  links: externalLinks.length,
+};
+
 function Shell({ language, page, intro, children }: {
   language: Language;
   page: Page;
   intro?: ReactNode;
   children: ReactNode;
 }) {
+  const count = sectionCounts[page];
+
   return (
     <div className="site">
       <a className="skip" href="#content">{copy[language].skip}</a>
@@ -51,7 +60,14 @@ function Shell({ language, page, intro, children }: {
         <Link prefetch={false} href={pathFor(language)} className="identity" aria-label={`i7dtd — ${labels[language].home}`}>
           <AnimatedImage file="i7small" width={76} height={62} />
         </Link>
-        <span className="location" aria-hidden="true">~/{page === "home" ? "" : labels[language][page]}</span>
+        <div className="address-bar">
+          <span className="location">~/{page === "home" ? "" : labels[language][page]}</span>
+          {count !== undefined && (
+            <span className="location-count">
+              {language === "ru" ? `${count} в папке` : `${count} ${count === 1 ? "item" : "items"}`}
+            </span>
+          )}
+        </div>
         <div className="translation" aria-label={language === "en" ? "Language" : "Язык"}>
           {languages.map((option) => option === language
             ? <span key={option} className="lang-active" aria-current="true">{option.toUpperCase()}</span>
@@ -75,13 +91,13 @@ function Shell({ language, page, intro, children }: {
       {children}
       <footer className="footer bevel">
         <div className="badges" aria-hidden="true">
-          <span className="badge">i7 / WEB</span>
-          <span className="badge">EN + RU</span>
+          <AnimatedImage file="crt" width={63} height={26} />
+          <AnimatedImage file="loading" width={66} height={26} />
+          <Image src="/static/silly-red.png" alt="" width={55} height={26} />
         </div>
         <span className="footer-name">i7dtd</span>
         <div className="footer-links">
-          <a href={profiles.soundcloud}>SoundCloud</a>
-          <a href={profiles.github}>GitHub</a>
+          {externalLinks.map(({ title, url }) => <a key={url} href={url}>{title}</a>)}
         </div>
       </footer>
     </div>
@@ -176,8 +192,9 @@ export function SectionPage({ language, section }: { language: Language; section
           ))}
           {section === "links" && (
             <ul className="external-links">
-              <li><a href={profiles.soundcloud}>SoundCloud</a></li>
-              <li><a href={profiles.github}>GitHub</a></li>
+              {externalLinks.map(({ title, url }) => (
+                <li key={url}><a href={url}>{title}</a></li>
+              ))}
             </ul>
           )}
         </div>

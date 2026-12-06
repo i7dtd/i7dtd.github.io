@@ -12,6 +12,13 @@ export const profiles = {
   soundcloud: "https://soundcloud.com/i7dtd",
 };
 
+export const externalLinks = [
+  { title: "SoundCloud", url: profiles.soundcloud },
+  { title: "GitHub", url: profiles.github },
+  { title: "Telegram", url: "https://t.me/i7dtd" },
+  { title: "Discord", url: "https://discord.gg/sApXE7Dv" },
+];
+
 export const projects: Project[] = [
   {
     id: "greppy",

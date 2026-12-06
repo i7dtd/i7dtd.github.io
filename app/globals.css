@@ -31,7 +31,7 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: #16090e url("/static/grain.png") repeat center top;
+  background: #16090e url("/static/dither.png") repeat center top;
   color: var(--text);
   font: .94rem/1.61 var(--mono);
 }
@@ -82,8 +82,27 @@ button, input, a { touch-action: manipulation; }
 .identity { display: flex; align-items: center; flex: none; text-decoration: none; }
 .identity .animated-image { display: block; width: 2.45rem; }
 .animated-image img { width: 100%; height: auto; image-rendering: pixelated; }
-.location { color: #bcb3c4; font: .81rem var(--mono); overflow-wrap: anywhere; }
-.translation { display: flex; margin-left: auto; gap: .35rem; }
+.address-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: .32rem .62rem;
+  border: 1px solid #554b59;
+  background: #100e12;
+  box-shadow: inset 1px 2px 0 #09080b;
+}
+.location { min-width: 0; color: #d8cfe1; font: .81rem var(--mono); overflow-wrap: anywhere; }
+.location-count {
+  color: var(--muted);
+  border-left: 1px solid #504656;
+  padding-left: .65rem;
+  font: .73rem var(--mono);
+  white-space: nowrap;
+}
+.translation { display: flex; gap: .35rem; }
 .translation > * {
   padding: .34rem .45rem;
   border: 1px solid #5b5362;
@@ -130,11 +149,11 @@ button, input, a { touch-action: manipulation; }
   width: 1.12rem;
   height: 1.12rem;
   flex: none;
-  background: url("/static/folder.png") center / contain no-repeat;
+  background: url("/static/yellow-folder-closed.png") center / contain no-repeat;
   image-rendering: pixelated;
 }
 .folder-list a:hover, .folder-list a[aria-current="page"] { color: #e4d7fb; background: #2e2634; border-color: #695b70; }
-.folder-list a:is(:hover, :focus-visible, [aria-current="page"]) .folder-icon { background-image: url("/static/folder-open.png"); }
+.folder-list a:is(:hover, :focus-visible, [aria-current="page"]) .folder-icon { background-image: url("/static/yellow-folder-open.png"); }
 
 .home-content {
   grid-area: main;
@@ -222,8 +241,7 @@ button, input, a { touch-action: manipulation; }
 }
 .footer-name { margin-left: auto; }
 .footer-links, .badges { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
-.badge { display: inline-block; border: 2px ridge #807887; padding: 1px 5px; background: #282332; color: #d3cce4; font: 600 10px/15px var(--mono); letter-spacing: 1px; }
-.badge:last-child { background: #351c26; }
+.badges img { max-width: 4.2rem; height: 1.45rem; object-fit: contain; image-rendering: pixelated; }
 
 .site:has(.inner-page) {
   grid-template-areas: "head head head" "directory inner inner" "foot foot foot";
@@ -263,6 +281,7 @@ button, input, a { touch-action: manipulation; }
   }
   .home-content:not(:has(.lab)) { grid-template-areas: "project" "music" "updates"; }
   .masthead { min-height: 2.9rem; }
+  .location-count { display: none; }
   .identity .animated-image { width: 2.25rem; }
   .intro, .inner-content { padding: .7rem .75rem; }
   .directory .window-title { padding-block: .34rem; }
